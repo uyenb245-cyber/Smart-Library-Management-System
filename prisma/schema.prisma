@@ -1,0 +1,93 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum Role {
+  librarian
+  user
+}
+
+model User {
+  id            String         @id @default(uuid())
+  email         String         @unique
+  name          String
+  role          Role           @default(user)
+  avatarUrl     String?
+  joinedAt      DateTime       @default(now())
+  phone         String?
+  membershipId  String         @unique
+  borrows       BorrowRecord[]
+  notifications Notification[]
+  activities    ActivityLog[]
+}
+
+model Book {
+  id                String         @id @default(uuid())
+  title             String
+  author            String
+  isbn              String         @unique
+  description       String         @db.Text
+  category          String
+  quantity          Int            @default(1)
+  availableQuantity Int            @default(1)
+  coverImage         String?        @db.Text
+  shelfLocation     String         // Combined locator index
+  floor             String
+  row               String
+  positionCode      String
+  addedAt           DateTime       @default(now())
+  borrows           BorrowRecord[]
+}
+
+model BorrowRecord {
+  id           String    @id @default(uuid())
+  bookId       String
+  book         Book      @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  bookTitle    String
+  userId       String
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userName     String
+  borrowedAt   DateTime  @default(now())
+  dueDate      DateTime
+  returnedAt   DateTime?
+  status       String    @default("pending_approval") // "borrowed", "returned", "overdue", "pending_approval"
+  fineAmount   Float     @default(0.0)
+  finePaid     Boolean   @default(false)
+  renewedCount Int       @default(0)
+}
+
+model Announcement {
+  id        String   @id @default(uuid())
+  title     String
+  content   String   @db.Text
+  priority  String   @default("medium") // "low", "medium", "high"
+  createdAt DateTime @default(now())
+  authorName String
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  message   String   @db.Text
+  createdAt DateTime @default(now())
+  read      Boolean  @default(false)
+  type      String   @default("info") // "info", "warning", "success", "danger"
+}
+
+model ActivityLog {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userName  String
+  userRole  Role
+  action    String
+  details   String   @db.Text
+  timestamp DateTime @default(now())
+}

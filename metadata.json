@@ -1,0 +1,6 @@
+{
+  "name": "Smart Library Management System",
+  "description": "A high-fidelity Smart Library Management System with real-time analytics, user dashboards, and comprehensive librarian management tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

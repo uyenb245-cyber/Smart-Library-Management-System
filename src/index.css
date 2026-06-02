@@ -1,0 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Base resets or dynamic typography adjustments */
+body {
+  font-family: var(--font-sans);
+  background-color: #020617; /* Slate-950 dark background */
+  color: #f1f5f9; /* Slate-100 */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Frosted glass premium scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* Design HTML specific glass utilities */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.05) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.04) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Override base elements for universal frosted theme integration */
+input:not([type="checkbox"]):not([type="radio"]), select, textarea {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+  backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: #f8fafc !important;
+  border-radius: 0.5rem;
+}
+input:not([type="checkbox"]):not([type="radio"]):focus, select:focus, textarea:focus {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(99, 102, 241, 0.5) !important;
+  outline: none !important;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2) !important;
+}
+
+select option {
+  background-color: #0c111d !important; /* solid fallback for option menus outside DOM render */
+  color: #f1f5f9 !important;
+}
+
+/* Neutral backdrop and solid white color resets to support frosted shadows */
+.bg-white {
+  background-color: rgba(255, 255, 255, 0.04) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.bg-neutral-50, .bg-neutral-100, .bg-gray-50, .bg-gray-100 {
+  background-color: rgba(255, 255, 255, 0.03) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+}
+.bg-neutral-200, .bg-gray-200 {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Translucent borders so layout grid elements show highlights rather than solid light dividers */
+.border-neutral-100, .border-neutral-200, .border-gray-200, .border-neutral-300, .border-gray-300 {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Text adjustments for dark canvas readability */
+.text-neutral-900, .text-gray-900 {
+  color: #f8fafc !important; /* slate-50 bright */
+}
+.text-neutral-800, .text-neutral-700, .text-gray-800, .text-gray-700 {
+  color: #f1f5f9 !important; /* slate-100 */
+}
+.text-neutral-600, .text-gray-600, .text-neutral-500, .text-gray-500, .text-slate-500 {
+  color: #94a3b8 !important; /* slate-400 */
+}
+.text-neutral-400, .text-gray-400 {
+  color: #cbd5e1 !important; /* slate-300 */
+}
+
+/* Quick stats and accent links */
+.text-indigo-600, .text-blue-600 {
+  color: #818cf8 !important; /* light indigo-400 for vibrant contrast */
+}
+.hover\:text-blue-700:hover, .hover\:text-indigo-700:hover {
+  color: #a5b4fc !important; /* indigo-300 */
+}
+
+.text-emerald-600 {
+  color: #34d399 !important; /* emerald-400 */
+}
+.text-rose-600, .text-red-600 {
+  color: #f87171 !important; /* rose-400 */
+}
+
+/* Custom interactive buttons */
+.btn-indigo-glass {
+  background-color: #4f46e5 !important;
+  color: #ffffff !important;
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 4px 14px 0 rgba(79, 70, 229, 0.3) !important;
+}
+.btn-indigo-glass:hover {
+  background-color: #4338ca !important;
+  box-shadow: 0 6px 20px 0 rgba(79, 70, 229, 0.4) !important;
+  transform: translateY(-0.5px);
+}
